@@ -33,4 +33,12 @@ public class MediaController(IMediaRepository mediaRepository) : ControllerBase
 			Message = "Media uploaded successfully."
 		});
 	}
+
+	[HttpGet("{id:guid}/content")]
+	public async Task Download(Guid id, CancellationToken ct)
+	{
+		Response.ContentType = "application/octet-stream";
+
+		await mediaRepository.DownloadAsync(id, Response.Body, ct);
+	}
 }
